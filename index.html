@@ -117,6 +117,15 @@
   .scoring-cell .pts-label{font-size:11px;color:var(--muted);}
   .progress-bar-wrap{background:var(--navy3);border-radius:4px;height:6px;margin-top:6px;overflow:hidden;}
   .progress-bar{background:var(--gold);height:100%;border-radius:4px;transition:width .3s;}
+  /* LOOKUP MODAL */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:center;justify-content:center;}
+  .modal-box{background:var(--navy2);border:2px solid var(--gold);border-radius:12px;padding:32px;width:100%;max-width:440px;margin:20px;}
+  .modal-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--gold);margin-bottom:6px;}
+  .modal-subtitle{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.5;}
+  .modal-input-row{display:flex;gap:8px;margin-bottom:16px;}
+  .modal-input-row input{flex:1;}
+  .modal-divider{height:1px;background:var(--navy3);margin:20px 0;position:relative;text-align:center;}
+  .modal-divider span{background:var(--navy2);padding:0 10px;font-size:12px;color:var(--muted);position:relative;top:-8px;}
 
 </style>
 </head>
@@ -132,6 +141,19 @@
     <button class="nav-tab" onclick="switchView('help',this)">Help</button>
   </div>
 </nav>
+
+<!-- NAME LOOKUP MODAL -->
+<div id="lookup-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">&#127936; Welcome!</div>
+    <div class="modal-subtitle">Enter your name to load your existing bracket or create a new one. Use the same name you used before to pick up where you left off.</div>
+    <div class="modal-input-row">
+      <input type="text" id="lookup-name-input" placeholder="Your name..." onkeydown="if(event.key==='Enter')confirmLookupName()" autofocus>
+      <button class="btn btn-gold" onclick="confirmLookupName()">Go</button>
+    </div>
+    <div id="lookup-name-list"></div>
+  </div>
+</div>
 
 <!-- BRACKET -->
 <div id="view-bracket" class="view active">
@@ -345,9 +367,8 @@ const ROUND_LABELS={R64:'Round of 64',R32:'Round of 32',S16:'Sweet 16',E8:'Elite
 // ── STATE — in-memory, synced from/to Worker ──────────────────────────────
 let state={participants:{},results:{}};
 let currentParticipant=null;
-// Stable ID stored in localStorage so same browser = same participant slot
-let myPid=localStorage.getItem('mm2026_pid');
-if(!myPid){myPid='p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);localStorage.setItem('mm2026_pid',myPid);}
+// Stable ID stored in localStorage — may be null for first-time visitors
+let myPid=localStorage.getItem('mm2026_pid')||null;
 let adminPassword=null;
 let syncTimeout=null;
 
@@ -370,17 +391,78 @@ async function loadFromWorker(){
   ]);
   if(picks) state.participants=picks;
   if(results) state.results=results;
-  // Ensure my slot exists
-  if(!state.participants[myPid]){
-    state.participants[myPid]={name:'',picks:{},tiebreaker:''};
-  }
-  currentParticipant=myPid;
   hideBanner();
+
+  const pidSaved=localStorage.getItem('mm2026_pid');
+  if(pidSaved && state.participants[pidSaved] && state.participants[pidSaved].name){
+    // Returning visitor on same device — load straight in
+    myPid=pidSaved;
+    hideLookupModal();
+  } else {
+    // New device or cleared storage — show name lookup
+    showLookupModal();
+  }
+}
+
+function showLookupModal(){
+  document.getElementById('lookup-modal').style.display='flex';
+  // Populate existing names as clickable options
+  const list=document.getElementById('lookup-name-list');
+  list.innerHTML='';
+  const names=Object.entries(state.participants)
+    .filter(([,p])=>p.name)
+    .sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  if(names.length){
+    const lbl=document.createElement('p');
+    lbl.style.cssText='font-size:12px;color:var(--muted);margin-bottom:8px;';
+    lbl.textContent='Or click your name to load your existing bracket:';
+    list.appendChild(lbl);
+    names.forEach(([pid,p])=>{
+      const btn=document.createElement('button');
+      btn.className='btn btn-outline btn-sm';
+      btn.style.cssText='margin:3px;font-size:13px;';
+      btn.textContent=p.name;
+      btn.onclick=()=>selectExistingParticipant(pid);
+      list.appendChild(btn);
+    });
+  }
+}
+
+function hideLookupModal(){
+  document.getElementById('lookup-modal').style.display='none';
+}
+
+function selectExistingParticipant(pid){
+  myPid=pid;
+  localStorage.setItem('mm2026_pid',pid);
+  hideLookupModal();
+  renderBracket();
+}
+
+function confirmLookupName(){
+  const input=document.getElementById('lookup-name-input');
+  const name=input.value.trim();
+  if(!name){input.focus();return;}
+
+  // Check if name already exists
+  const match=Object.entries(state.participants).find(([,p])=>p.name.toLowerCase()===name.toLowerCase());
+  if(match){
+    // Load existing bracket
+    selectExistingParticipant(match[0]);
+  } else {
+    // New participant — create fresh slot
+    myPid='p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+    localStorage.setItem('mm2026_pid',myPid);
+    state.participants[myPid]={name,picks:{},tiebreaker:''};
+    hideLookupModal();
+    renderBracket();
+  }
 }
 
 async function savePick(){
+  if(!myPid) return;
   const p=state.participants[myPid];
-  if(!p||!p.name) return; // don't save unnamed brackets
+  if(!p||!p.name) return;
   await apiFetch('/picks',{
     method:'POST',
     headers:{'Content-Type':'application/json'},
@@ -498,7 +580,8 @@ function switchView(v,btn){
 
 // ── BRACKET ──────────────────────────────────────────────────────────────
 function renderBracket(){
-  const pid=currentParticipant;
+  if(!myPid) return; // wait for modal
+  const pid=myPid;
   const pdata=state.participants[pid]||{};
   document.getElementById('participant-name').value=pdata.name||'';
   document.getElementById('tiebreaker').value=pdata.tiebreaker||'';
@@ -552,7 +635,7 @@ function renderBracket(){
           const tn=document.createElement('span');tn.textContent=team;tn.style.overflow='hidden';tn.style.textOverflow='ellipsis';
           btn.appendChild(sb);btn.appendChild(tn);
           if(team!=='— TBD —'){
-            btn.onclick=()=>{setSomePick(pid,rKey,round,slot,team);saveState(state);renderBracket();updateFFMatchups();};
+            btn.onclick=()=>{setSomePick(pid,rKey,round,slot,team);scheduleSave();renderBracket();updateFFMatchups();};
           }
           mu.appendChild(btn);
         });
@@ -569,7 +652,7 @@ function renderBracket(){
 }
 
 function updateFFMatchups(){
-  const pid=currentParticipant;
+  const pid=myPid;
   const getE8=rKey=>getPick(pid,rKey,'E8',0)||'— TBD —';
   renderFFMu('ff1-matchup',pid,'FF',0,getE8('EAST'),getE8('SOUTH'));
   renderFFMu('ff2-matchup',pid,'FF',1,getE8('WEST'),getE8('MIDWEST'));
@@ -589,7 +672,7 @@ function renderFFMu(cid,pid,round,slot,t1,t2){
     if(team==='— TBD —')btn.disabled=true;
     const tn=document.createElement('span');tn.textContent=team;
     btn.appendChild(tn);
-    if(team!=='— TBD —'){btn.onclick=()=>{setSomePick(pid,'__FF',round,slot,team);saveState(state);updateFFMatchups();};}
+    if(team!=='— TBD —'){btn.onclick=()=>{setSomePick(pid,'__FF',round,slot,team);scheduleSave();updateFFMatchups();};}
     el.appendChild(btn);
   });
 }
@@ -602,17 +685,14 @@ function renderChampMu(cid,pid,t1,t2){
     if(team==='— TBD —')btn.disabled=true;
     const tn=document.createElement('span');tn.textContent=team;
     btn.appendChild(tn);
-    if(team!=='— TBD —'){btn.onclick=()=>{setSomePick(pid,'__FF','Champ',0,team);saveState(state);updateFFMatchups();};}
+    if(team!=='— TBD —'){btn.onclick=()=>{setSomePick(pid,'__FF','Champ',0,team);scheduleSave();updateFFMatchups();};}
     el.appendChild(btn);
   });
 }
-function onNameChange(){state.participants[currentParticipant].name=document.getElementById('participant-name').value;saveState(state);}
-function saveBracket(){
-  state.participants[currentParticipant].name=document.getElementById('participant-name').value;
-  state.participants[currentParticipant].tiebreaker=document.getElementById('tiebreaker').value;
-  saveState(state);
-  const s=document.getElementById('save-status');s.style.display='block';
-  setTimeout(()=>s.style.display='none',2000);
+function onNameChange(){
+  if(!myPid) return;
+  if(!state.participants[myPid])state.participants[myPid]={name:'',picks:{},tiebreaker:''};
+  state.participants[myPid].name=document.getElementById('participant-name').value;
 }
 
 // ── RESULTS ──────────────────────────────────────────────────────────────
