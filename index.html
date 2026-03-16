@@ -694,6 +694,20 @@ function onNameChange(){
   if(!state.participants[myPid])state.participants[myPid]={name:'',picks:{},tiebreaker:''};
   state.participants[myPid].name=document.getElementById('participant-name').value;
 }
+async function saveBracket(){
+  if(!myPid) return;
+  const name=document.getElementById('participant-name').value.trim();
+  const tb=document.getElementById('tiebreaker').value;
+  if(!name){alert('Please enter your name first.');return;}
+  if(!state.participants[myPid])state.participants[myPid]={name:'',picks:{},tiebreaker:''};
+  state.participants[myPid].name=name;
+  state.participants[myPid].tiebreaker=tb;
+  showBanner('Saving...','info');
+  await savePick();
+  showSaved();
+  const s=document.getElementById('save-status');
+  if(s){s.style.display='block';setTimeout(()=>s.style.display='none',2500);}
+}
 
 // ── RESULTS ──────────────────────────────────────────────────────────────
 function renderResults(){
