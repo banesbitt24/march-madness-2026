@@ -101,8 +101,23 @@
   .participant-chip{display:inline-flex;align-items:center;gap:6px;background:var(--navy3);padding:4px 10px;border-radius:20px;font-size:13px;margin:4px;}
   .chip-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0 2px;}
   .chip-remove:hover{color:#e05050;}
+  .help-step{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;}
+  .step-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--gold);min-width:36px;line-height:1;}
+  .step-body h3{margin-bottom:4px;color:var(--cream);}
+  .step-body p{font-size:14px;color:var(--cream2);line-height:1.6;margin-bottom:6px;}
+  .step-body p:last-child{margin-bottom:0;}
+  .step-divider{height:1px;background:var(--navy3);margin:0 0 24px 52px;}
+  .help-section-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:6px 12px;background:var(--navy3);border-radius:var(--r);display:inline-block;margin-bottom:20px;}
+  .tip-box{background:var(--navy2);border-left:3px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;font-size:13px;color:var(--cream2);line-height:1.6;margin-top:8px;}
+  .tip-box strong{color:var(--gold);}
+  .scoring-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px;}
+  .scoring-cell{background:var(--navy);border:1px solid var(--navy3);border-radius:var(--r);padding:10px 6px;text-align:center;}
+  .scoring-cell .round-name{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+  .scoring-cell .pts{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;color:var(--gold);}
+  .scoring-cell .pts-label{font-size:11px;color:var(--muted);}
   .progress-bar-wrap{background:var(--navy3);border-radius:4px;height:6px;margin-top:6px;overflow:hidden;}
   .progress-bar{background:var(--gold);height:100%;border-radius:4px;transition:width .3s;}
+
 </style>
 </head>
 <body>
@@ -114,6 +129,7 @@
     <button class="nav-tab" onclick="switchView('results',this)">Results</button>
     <button class="nav-tab" onclick="switchView('scores',this)">Scores</button>
     <button class="nav-tab" onclick="switchView('admin',this)">Admin</button>
+    <button class="nav-tab" onclick="switchView('help',this)">Help</button>
   </div>
 </nav>
 
@@ -158,38 +174,164 @@
   <div id="scores-container"></div>
 </div>
 
+<!-- HELP -->
+<div id="view-help" class="view">
+  <h1>How to Play</h1>
+  <p class="subtitle">Everything you need to know about the 2026 Booz Allen March Madness Pool.</p>
+
+  <div class="card card-gold" style="margin-bottom:24px;">
+    <div class="help-section-title">&#128197; Key Deadline</div>
+    <p style="font-size:15px;color:var(--cream);line-height:1.6;">All brackets must be submitted before the <strong style="color:var(--gold);">First Four tipoff on Tuesday, March 17</strong>. Picks lock at game time — no changes after that.</p>
+  </div>
+
+  <div class="help-section-title">&#127936; For Participants</div>
+
+  <div class="help-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h3>Enter your name</h3>
+      <p>Click the <strong style="color:var(--gold);">My Bracket</strong> tab. Type your name in the "Your Name" field at the top right and enter a tiebreaker score prediction (e.g. "74-68") for the Championship game.</p>
+    </div>
+  </div>
+  <div class="step-divider"></div>
+
+  <div class="help-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h3>Fill out your bracket</h3>
+      <p>The bracket shows all four regions — East, West, South, and Midwest. Each region has four rounds: Round of 64, Round of 32, Sweet 16, and Elite Eight.</p>
+      <p>Click a team name to pick them as the winner of that game. They'll advance to the next round automatically. Work left to right through each region.</p>
+      <div class="tip-box"><strong>Tip:</strong> You can only pick teams in later rounds once you've picked the winner of the previous round. If a pick slot shows "— TBD —" it means you haven't made the earlier pick yet.</div>
+    </div>
+  </div>
+  <div class="step-divider"></div>
+
+  <div class="help-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h3>Pick your Final Four &amp; Champion</h3>
+      <p>Once you've picked all four Elite Eight winners, scroll down to the <strong style="color:var(--gold);">Final Four &amp; Championship</strong> section. Pick the winner of each semifinal, then pick your National Champion.</p>
+    </div>
+  </div>
+  <div class="step-divider"></div>
+
+  <div class="help-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h3>Save your bracket</h3>
+      <p>Click the <strong style="color:var(--gold);">Save Bracket</strong> button. Your picks are saved to this browser — don't clear your browser data or you'll lose them.</p>
+      <div class="tip-box"><strong>Important:</strong> Your bracket is saved on <em>this device only</em>. If you want to be included in the pool standings, you also need to export your bracket and send the JSON file to the pool organizer. Go to the <strong>Admin</strong> tab and click <strong>Export JSON</strong>.</div>
+    </div>
+  </div>
+  <div class="step-divider"></div>
+
+  <div class="help-step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <h3>Export &amp; send to the organizer</h3>
+      <p>Go to the <strong style="color:var(--gold);">Admin</strong> tab → click <strong style="color:var(--gold);">Export JSON</strong>. This downloads a small file called <code style="background:var(--navy);padding:2px 6px;border-radius:3px;font-size:12px;">mm2026_pool.json</code>. Send that file to the pool organizer so your picks get added to the standings.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;">
+    <div class="help-section-title">&#127942; Scoring</div>
+    <p style="font-size:14px;color:var(--cream2);margin-bottom:12px;">Points double each round — early upsets are worth less, but picking a Cinderella run all the way to the Final Four pays off big.</p>
+    <div class="scoring-grid">
+      <div class="scoring-cell"><div class="round-name">R64</div><div class="pts">1</div><div class="pts-label">pt each</div></div>
+      <div class="scoring-cell"><div class="round-name">R32</div><div class="pts">2</div><div class="pts-label">pts each</div></div>
+      <div class="scoring-cell"><div class="round-name">S16</div><div class="pts">4</div><div class="pts-label">pts each</div></div>
+      <div class="scoring-cell"><div class="round-name">E8</div><div class="pts">8</div><div class="pts-label">pts each</div></div>
+      <div class="scoring-cell"><div class="round-name">FF</div><div class="pts">16</div><div class="pts-label">pts each</div></div>
+      <div class="scoring-cell"><div class="round-name">Champ</div><div class="pts">32</div><div class="pts-label">pts</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px;">Maximum possible score: <strong style="color:var(--cream2);">192 points</strong> (if every pick is correct). Tiebreaker is used only if two participants finish with the same total — closest final score prediction wins.</p>
+  </div>
+
+  <div style="margin-top:32px;">
+    <div class="help-section-title">&#9881;&#65039; For the Organizer</div>
+
+    <div class="help-step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Add participants</h3>
+        <p>Go to the <strong style="color:var(--gold);">Admin</strong> tab. Add each participant's name. This creates a slot for them in the standings.</p>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+
+    <div class="help-step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Import everyone's brackets</h3>
+        <p>When participants send you their exported JSON files, go to <strong style="color:var(--gold);">Admin</strong> → <strong style="color:var(--gold);">Import JSON</strong> and load each file. Their picks will be loaded into the app on your machine.</p>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+
+    <div class="help-step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Enter game results</h3>
+        <p>After each game is played, go to the <strong style="color:var(--gold);">Results</strong> tab and select the winner from the dropdown for that game. Scores update instantly — no manual tallying.</p>
+        <div class="tip-box"><strong>Tip:</strong> Later rounds (R32, S16, etc.) automatically populate their dropdowns with whoever won the previous round, so you can't accidentally enter an impossible result.</div>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+
+    <div class="help-step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Share standings</h3>
+        <p>The <strong style="color:var(--gold);">Scores</strong> tab shows live standings sorted by total points. Share your screen or export the JSON and re-import on another machine to show standings to the group.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;" class="card">
+    <h3>Tournament Schedule</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+      <div style="padding:8px;background:var(--navy);border-radius:var(--r);"><span style="color:var(--muted);">First Four</span><br><span style="color:var(--cream);">Tue–Wed, Mar 17–18</span></div>
+      <div style="padding:8px;background:var(--navy);border-radius:var(--r);"><span style="color:var(--muted);">Round of 64</span><br><span style="color:var(--cream);">Thu–Fri, Mar 19–20</span></div>
+      <div style="padding:8px;background:var(--navy);border-radius:var(--r);"><span style="color:var(--muted);">Round of 32</span><br><span style="color:var(--cream);">Sat–Sun, Mar 21–22</span></div>
+      <div style="padding:8px;background:var(--navy);border-radius:var(--r);"><span style="color:var(--muted);">Sweet 16</span><br><span style="color:var(--cream);">Thu–Fri, Mar 26–27</span></div>
+      <div style="padding:8px;background:var(--navy);border-radius:var(--r);"><span style="color:var(--muted);">Elite Eight</span><br><span style="color:var(--cream);">Sat–Sun, Mar 28–29</span></div>
+      <div style="padding:8px;background:var(--navy);border-radius:var(--r);"><span style="color:var(--muted);">Final Four</span><br><span style="color:var(--cream);">Sat, Apr 4 — Indianapolis</span></div>
+      <div style="padding:8px;background:var(--navy);border-radius:var(--r);grid-column:1/-1;border:1px solid var(--gold-dim);"><span style="color:var(--gold);">&#127942; Championship</span><br><span style="color:var(--cream);">Mon, Apr 6 — Lucas Oil Stadium, Indianapolis</span></div>
+    </div>
+  </div>
+</div>
+
 <!-- ADMIN -->
 <div id="view-admin" class="view">
   <h1>Pool Admin</h1>
-  <p class="subtitle">Add participants, switch brackets, and manage pool data.</p>
+  <p class="subtitle">Manage the pool and enter your admin password to unlock results entry.</p>
   <div class="grid-2">
     <div class="card card-gold">
       <h3>Participants</h3>
-      <div class="flex-row mb16">
-        <input type="text" id="new-participant-name" placeholder="Name..." style="flex:1;" onkeydown="if(event.key==='Enter')addParticipant()">
-        <button class="btn btn-gold btn-sm" onclick="addParticipant()">Add</button>
-      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Everyone who saves a bracket appears here automatically.</p>
       <div id="participant-list"></div>
     </div>
     <div class="card">
       <h3>Switch Active Bracket</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Switch to a participant to enter or review their picks on the My Bracket tab.</p>
       <div id="bracket-switcher"></div>
     </div>
   </div>
+  <div class="card card-gold">
+    <h3>Admin Password</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Enter your admin password to unlock the ability to enter game results. Your password stays in this browser — you won't need to re-enter it unless you clear your browser data.</p>
+    <div id="admin-pw-section"></div>
+  </div>
   <div class="card">
-    <h3>Data Management</h3>
-    <div class="flex-row">
-      <button class="btn btn-outline btn-sm" onclick="exportData()">Export JSON</button>
-      <button class="btn btn-outline btn-sm" onclick="document.getElementById('import-file').click()">Import JSON</button>
-      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
-      <button class="btn btn-danger btn-sm" onclick="clearAllData()">Reset All Data</button>
-    </div>
-    <p style="font-size:12px;color:var(--muted);margin-top:10px;">Export saves all picks, results, and participants as a JSON file. Use this to back up or transfer the pool between machines.</p>
+    <h3>Refresh Data</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Pull the latest picks and results from the cloud. Scores also auto-refresh every 60 seconds.</p>
+    <button class="btn btn-outline btn-sm" onclick="refreshAll()">&#8635; Refresh Now</button>
   </div>
 </div>
 
 <script>
+// ── CONFIG — replace with your Worker URL after deploying ─────────────────
+const WORKER_URL = 'https://mm2026-api.brandon-nesbitt.workers.dev';
+
 const REGIONS = {
   EAST:   {name:'East',   color:'east',   seed1:'Duke',    matchups:[[1,'Duke',16,'Siena'],[8,'Ohio State',9,'TCU'],[5,"St. John's",12,'Northern Iowa'],[4,'Kansas',13,'Cal Baptist'],[6,'Louisville',11,'South Florida'],[3,'Michigan State',14,'North Dakota St.'],[7,'UCLA',10,'UCF'],[2,'UConn',15,'Furman']]},
   WEST:   {name:'West',   color:'west',   seed1:'Arizona', matchups:[[1,'Arizona',16,'LIU'],[8,'Villanova',9,'Utah State'],[5,'Wisconsin',12,'High Point'],[4,'Arkansas',13,'Hawaii'],[6,'BYU',11,'Texas/NC State'],[3,'Gonzaga',14,'Kennesaw State'],[7,'Miami FL',10,'Missouri'],[2,'Purdue',15,'Queens']]},
@@ -200,15 +342,90 @@ const ROUND_PTS={R64:1,R32:2,S16:4,E8:8,FF:16,Champ:32};
 const ROUND_NAMES=['R64','R32','S16','E8'];
 const ROUND_LABELS={R64:'Round of 64',R32:'Round of 32',S16:'Sweet 16',E8:'Elite Eight',FF:'Final Four',Champ:'Championship'};
 
-function loadState(){try{return JSON.parse(localStorage.getItem('mm2026')||'{}');}catch(e){return {};}}
-function saveState(s){localStorage.setItem('mm2026',JSON.stringify(s));}
+// ── STATE — in-memory, synced from/to Worker ──────────────────────────────
+let state={participants:{},results:{}};
+let currentParticipant=null;
+// Stable ID stored in localStorage so same browser = same participant slot
+let myPid=localStorage.getItem('mm2026_pid');
+if(!myPid){myPid='p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);localStorage.setItem('mm2026_pid',myPid);}
+let adminPassword=null;
+let syncTimeout=null;
 
-let state=loadState();
-if(!state.participants)state.participants={};
-if(!state.results)state.results={};
-let currentParticipant='default';
-if(!state.participants['default'])state.participants['default']={name:'',picks:{},tiebreaker:''};
+// ── API HELPERS ───────────────────────────────────────────────────────────
+async function apiFetch(path,options={}){
+  try{
+    const res=await fetch(WORKER_URL+path,options);
+    return await res.json();
+  } catch(e){
+    console.error('API error',e);
+    return null;
+  }
+}
 
+async function loadFromWorker(){
+  showBanner('Loading...','info');
+  const [picks,results]=await Promise.all([
+    apiFetch('/picks'),
+    apiFetch('/results')
+  ]);
+  if(picks) state.participants=picks;
+  if(results) state.results=results;
+  // Ensure my slot exists
+  if(!state.participants[myPid]){
+    state.participants[myPid]={name:'',picks:{},tiebreaker:''};
+  }
+  currentParticipant=myPid;
+  hideBanner();
+}
+
+async function savePick(){
+  const p=state.participants[myPid];
+  if(!p||!p.name) return; // don't save unnamed brackets
+  await apiFetch('/picks',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({pid:myPid,name:p.name,picks:p.picks,tiebreaker:p.tiebreaker})
+  });
+}
+
+// Debounced auto-save on pick changes
+function scheduleSave(){
+  clearTimeout(syncTimeout);
+  syncTimeout=setTimeout(savePick,800);
+}
+
+async function saveResults(results){
+  if(!adminPassword){alert('No admin password set.');return false;}
+  const res=await apiFetch('/results',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-Admin-Password':adminPassword},
+    body:JSON.stringify({results})
+  });
+  if(res&&res.error&&res.error==='Unauthorized'){
+    alert('Incorrect admin password.');
+    adminPassword=null;
+    localStorage.removeItem('mm2026_adminpw');
+    return false;
+  }
+  return true;
+}
+
+// ── BANNER ────────────────────────────────────────────────────────────────
+function showBanner(msg,type='info'){
+  let b=document.getElementById('sync-banner');
+  if(!b){b=document.createElement('div');b.id='sync-banner';b.style.cssText='position:fixed;bottom:16px;right:16px;padding:10px 18px;border-radius:4px;font-size:13px;font-family:Barlow,sans-serif;z-index:999;transition:opacity .3s;';document.body.appendChild(b);}
+  b.style.background=type==='info'?'#1a2f52':type==='ok'?'#1a6b3a':'#8b2020';
+  b.style.color=type==='info'?'#7a8fa8':type==='ok'?'#a0e8b8':'#f0c0c0';
+  b.style.border=`1px solid ${type==='info'?'#2e5090':type==='ok'?'#2d8a4a':'#c04040'}`;
+  b.textContent=msg;b.style.opacity='1';b.style.display='block';
+}
+function hideBanner(){
+  const b=document.getElementById('sync-banner');
+  if(b){b.style.opacity='0';setTimeout(()=>b.style.display='none',300);}
+}
+function showSaved(){showBanner('Saved to cloud ✓','ok');setTimeout(hideBanner,2000);}
+
+// ── PICK HELPERS ──────────────────────────────────────────────────────────
 function getPick(pid,region,round,slot){
   const p=state.participants[pid];
   if(!p||!p.picks)return null;
@@ -451,11 +668,19 @@ function renderResults(){
   });
 }
 
-function updateResult(sel){
+async function updateResult(sel){
+  if(!adminPassword){
+    const pw=prompt('Enter admin password:');
+    if(!pw){sel.value='';renderResults();return;}
+    adminPassword=pw;
+    localStorage.setItem('mm2026_adminpw',pw);
+  }
+  const prevValue=state.results[sel.dataset.gid]||'';
   state.results[sel.dataset.gid]=sel.value;
-  saveState(state);
-  // re-render so downstream rounds update their candidate options
-  renderResults();
+  showBanner('Saving result...','info');
+  const ok=await saveResults(state.results);
+  if(ok){showSaved();renderResults();}
+  else{state.results[sel.dataset.gid]=prevValue;renderResults();}
 }
 
 // ── SCORING ──────────────────────────────────────────────────────────────
@@ -487,7 +712,7 @@ function scoreParticipant(pid){
 function renderScores(){
   const container=document.getElementById('scores-container');
   const pids=Object.keys(state.participants).filter(pid=>state.participants[pid].name);
-  if(!pids.length){container.innerHTML='<div class="alert alert-gold">No participants yet. Add names in the Admin tab.</div>';return;}
+  if(!pids.length){container.innerHTML='<div class="alert alert-gold">No brackets submitted yet — be the first!</div>';return;}
   const scored=pids.map(pid=>({
     pid,name:state.participants[pid].name,
     pts:scoreParticipant(pid),
@@ -508,7 +733,7 @@ function renderScores(){
     const tr=document.createElement('tr');
     tr.innerHTML=`
       <td><span class="rank-badge ${rc}">${rank}</span></td>
-      <td>${s.name}</td>
+      <td>${s.name}${s.pid===myPid?' <span style="font-size:11px;color:var(--gold);">(you)</span>':''}</td>
       <td class="pts-cell">${s.pts.R64}</td>
       <td class="pts-cell">${s.pts.R32}</td>
       <td class="pts-cell">${s.pts.S16}</td>
@@ -521,6 +746,10 @@ function renderScores(){
     tbody.appendChild(tr);
   });
   container.appendChild(tbl);
+  const ref=document.createElement('p');
+  ref.style.cssText='font-size:12px;color:var(--muted);margin-top:10px;text-align:right;';
+  ref.innerHTML=`<button class="btn btn-outline btn-sm" onclick="refreshAll()">&#8635; Refresh standings</button>`;
+  container.appendChild(ref);
 }
 
 // ── ADMIN ─────────────────────────────────────────────────────────────────
@@ -530,61 +759,55 @@ function renderAdmin(){
   Object.entries(state.participants).forEach(([pid,p])=>{
     if(!p.name)return;
     const chip=document.createElement('span');chip.className='participant-chip';
-    chip.innerHTML=`${p.name} <button class="chip-remove" onclick="removeParticipant('${pid}')">&#215;</button>`;
+    chip.innerHTML=`${p.name}${pid===myPid?' <span style="font-size:11px;color:var(--gold);">(you)</span>':''}`;
     pl.appendChild(chip);
   });
   const bs=document.getElementById('bracket-switcher');
-  bs.innerHTML='';
-  const sel=document.createElement('select');sel.style.width='100%';
-  sel.innerHTML='<option value="">Select participant...</option>';
-  Object.entries(state.participants).forEach(([pid,p])=>{
-    if(!p.name)return;
-    const opt=document.createElement('option');
-    opt.value=pid;opt.textContent=p.name;
-    if(pid===currentParticipant)opt.selected=true;
-    sel.appendChild(opt);
-  });
-  sel.onchange=()=>{
-    if(sel.value){
-      currentParticipant=sel.value;
-      document.querySelector('.nav-tab').click();
-    }
-  };
-  bs.appendChild(sel);
+  bs.innerHTML='<p style="font-size:13px;color:var(--muted);">With shared cloud storage, everyone manages their own bracket on their own device. You only need to enter game results on the Results tab.</p>';
+  const pwSection=document.getElementById('admin-pw-section');
+  if(pwSection){
+    pwSection.innerHTML=adminPassword
+      ?`<div class="alert alert-green" style="margin:0;">Admin password active &#10003; — you can enter game results.</div>
+         <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="clearAdminPw()">Clear Password</button>`
+      :`<div style="display:flex;gap:8px;margin-top:4px;">
+          <input type="password" id="admin-pw-input" placeholder="Enter admin password..." style="flex:1;">
+          <button class="btn btn-gold btn-sm" onclick="setAdminPw()">Set</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px;">Required to enter game results.</p>`;
+  }
 }
-function addParticipant(){
-  const name=document.getElementById('new-participant-name').value.trim();
-  if(!name)return;
-  const pid='p_'+Date.now();
-  state.participants[pid]={name,picks:{},tiebreaker:''};
-  document.getElementById('new-participant-name').value='';
-  saveState(state);renderAdmin();
+function setAdminPw(){
+  const pw=document.getElementById('admin-pw-input')?.value;
+  if(!pw)return;
+  adminPassword=pw;localStorage.setItem('mm2026_adminpw',pw);renderAdmin();
 }
-function removeParticipant(pid){
-  if(!confirm('Remove '+state.participants[pid].name+'?'))return;
-  delete state.participants[pid];saveState(state);renderAdmin();
+function clearAdminPw(){
+  adminPassword=null;localStorage.removeItem('mm2026_adminpw');renderAdmin();
 }
-function exportData(){
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mm2026_pool.json';a.click();
-}
-function importData(e){
-  const file=e.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=ev=>{
-    try{state=JSON.parse(ev.target.result);saveState(state);alert('Imported successfully!');renderAdmin();}
-    catch(err){alert('Invalid JSON file.');}
-  };
-  reader.readAsText(file);
-}
-function clearAllData(){
-  if(!confirm('This will delete ALL picks, results, and participants. Are you sure?'))return;
-  localStorage.removeItem('mm2026');
-  state={participants:{default:{name:'',picks:{},tiebreaker:''}},results:{}};
-  saveState(state);renderBracket();alert('All data cleared.');
+async function refreshAll(){
+  showBanner('Refreshing...','info');
+  await loadFromWorker();
+  hideBanner();
+  const active=document.querySelector('.view.active')?.id?.replace('view-','');
+  if(active==='scores')renderScores();
+  else if(active==='results')renderResults();
+  else if(active==='admin')renderAdmin();
+  else renderBracket();
 }
 
-renderBracket();
+// ── INIT ──────────────────────────────────────────────────────────────────
+adminPassword=localStorage.getItem('mm2026_adminpw')||null;
+loadFromWorker().then(()=>renderBracket());
+setInterval(async()=>{
+  const results=await apiFetch('/results');
+  if(results){
+    state.results=results;
+    const active=document.querySelector('.view.active')?.id;
+    if(active==='view-scores')renderScores();
+    if(active==='view-results')renderResults();
+  }
+},60000);
+
 </script>
 </body>
 </html>
